@@ -1,0 +1,9 @@
+# Dependencies for the public Streamlit Community Cloud demo (the package itself is imported from src/).
+# For local development use:  pip install -e ".[dev,ui]"
+streamlit>=1.51
+pydantic>=2.5
+pyyaml>=6.0
+httpx>=0.25
+typer>=0.12
+numpy>=1.26
+matplotlib>=3.8

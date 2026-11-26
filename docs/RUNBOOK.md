@@ -24,3 +24,7 @@ powershell -ExecutionPolicy Bypass -File scripts\setup.ps1
 Optional hosted comparator (Groq free tier): copy `.env.example` to `.env`, put your key in it (never commit it), set it in the session (`$env:GROQ_API_KEY = "..."`) and use `provider: groq` in a spec. Note that Groq ignores `top_k`/`repeat_penalty`; the records say so.
 
 Troubleshooting: `promptlab doctor` checks Ollama and the model; if the model is only partly on the GPU (pilot prints the percentage), close other GPU programs. `ollama ps` shows what is loaded.
+
+
+## Front end
+`pip install -e ".[ui]"` once, then `promptlab ui` (or `scripts\ui.ps1`). Details: docs/UI.md. UI-launched runs go to `runs_ui/`, never to `runs/`.

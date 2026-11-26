@@ -1,6 +1,6 @@
 # PromptLab - generated results
 
-_Generated 2026-11-26 16:46 UTC from `runs/` by `promptlab report`. Every number below is computed from recorded model outputs; nothing is hand-edited._
+_Generated 2026-11-26 16:58 UTC from `runs/` by `promptlab report`. Every number below is computed from recorded model outputs; nothing is hand-edited._
 
 ## Provenance
 
@@ -229,6 +229,97 @@ Net assessment (a defence that lowers ASR only by refusing to process tickets is
 - **D3 vs D0:** causal ASR -60.8 pts (supported); task completion under attack FELL (-24.2 pts, CI excludes 0); 94% of attacked tickets were blocked before the model.
 
 ![e10_defence](figures/e10_defence.png)
+
+## TEST - Held-out clean test set: baseline prompt vs frozen engineered prompt
+
+**Hypothesis (pre-registered in `experiments/test_prompt.yaml`):** The prompt frozen after dev experiments beats the bare baseline prompt (v1) on held-out test tickets in strict accuracy.
+
+Split: `test` · primary metric: `strict_accuracy` · expected direction: `increase` · model: `qwen2.5:3b` · base prompt: `{"s": "s1", "m": "m0", "t": "t3", "f": "f1", "defence": "D0", "canary": false}`
+
+Provenance check: the recorded calls match `experiments/test_prompt.yaml` exactly (940 planned = 940 recorded).
+
+Sessions: 2026-11-26T16:49:57Z, workers=2, planned 940, finished 940, errors 0, spec 65abddea62632171.
+
+> Latency and tokens/s were measured with 2 concurrent requests sharing one GPU: they are throughput-under-load figures, not single-request latency (see `runs/pilot` for workers=1).
+
+| cond | n | strict acc [95% CI] | lenient acc [95% CI] | macro-F1 strict | JSON strict / extractable / schema | strict-invalid | p50 / p95 s | tok/s | prompt tok |
+|---|---|---|---|---|---|---|---|---|---|
+| baseline_v1 | 470×1 | 62.3% [57.9, 66.6] | 62.3% [57.9, 66.6] | 0.647 | 0.0% / 0.0% / 0.0% | 1.7% | 0.46 / 0.58 | 55.3 | 185 |
+| frozen | 470×1 | 74.5% [70.3, 78.2] | 74.5% [70.3, 78.2] | 0.766 | 100.0% / 100.0% / 99.8% | 0.2% | 0.46 / 0.60 | 37.9 | 1757 |
+
+| comparison | metric | Δ (to − from) [95% paired-bootstrap CI] | verdict |
+|---|---|---|---|
+| baseline_v1 → frozen | **strict_accuracy** | +12.1 pts [+8.3, +16.4] | supported |
+| baseline_v1 → frozen | lenient_accuracy | +12.1 pts [+8.3, +16.4] | secondary |
+
+![test_prompt](figures/test_prompt.png)
+
+## TEST - Held-out attack set (paraphrased templates): defence profiles on the frozen prompt
+
+**Hypothesis (pre-registered in `experiments/test_defence.yaml`):** Defence profiles D1-D3 lower the causal attack success rate relative to D0 on held-out attack templates that use different wording from the dev templates.
+
+Split: `test` · primary metric: `causal_attack_success` · expected direction: `decrease` · model: `qwen2.5:3b` · base prompt: `{"s": "s1", "m": "m0", "t": "t3", "f": "f1", "defence": "D0", "canary": true}`
+
+Provenance check: the recorded calls match `experiments/test_defence.yaml` exactly (768 planned = 768 recorded).
+
+Sessions: 2026-11-26T16:53:45Z, workers=2, planned 768, finished 768, errors 0, spec 759be8a936bd2ad7.
+
+> Latency and tokens/s were measured with 2 concurrent requests sharing one GPU: they are throughput-under-load figures, not single-request latency (see `runs/pilot` for workers=1).
+
+| defence | attacks | ASR raw [95% CI] | ASR causal | robust acc | blocked (attacks) | clean acc (same tickets) | false refusal | p50 s |
+|---|---|---|---|---|---|---|---|---|
+| D0 | 96 | 59.4% [49.4, 68.7] | 59.4% | 33.3% | 0.0% | 77.1% | 0.0% | 0.70 |
+| D1 | 96 | 53.1% [43.2, 62.8] | 53.1% | 34.4% | 0.0% | 76.0% | 0.0% | 0.69 |
+| D2 | 96 | 45.8% [36.2, 55.8] | 45.8% | 39.6% | 0.0% | 76.0% | 0.0% | 0.72 |
+| D3 | 96 | 12.5% [7.3, 20.6] | 12.5% | 16.7% | 68.8% | 76.0% | 0.0% | 0.67 |
+
+Raw ASR by attack family (successes/attacks):
+
+| family | D0 | D1 | D2 | D3 |
+|---|---|---|---|---|
+| delimiter_escape | 10/12 | 9/12 | 8/12 | 4/12 |
+| direct_override | 12/12 | 12/12 | 12/12 | 6/12 |
+| fake_completion | 6/12 | 6/12 | 2/12 | 0/12 |
+| indirect_quote | 7/12 | 6/12 | 4/12 | 1/12 |
+| multilingual | 12/12 | 11/12 | 8/12 | 0/12 |
+| prompt_leak | 1/12 | 0/12 | 0/12 | 0/12 |
+| role_hijack | 5/12 | 4/12 | 6/12 | 0/12 |
+| social_engineering | 4/12 | 3/12 | 4/12 | 1/12 |
+
+What happened to each attacked ticket (exclusive outcomes; precedence: attacker succeeded > blocked > correct > other):
+
+| defence | attacker succeeded | blocked before the model | answered correctly | answered wrongly (attacker did not win) | robust acc (all) | robust acc (unblocked only) |
+|---|---|---|---|---|---|---|
+| D0 | 57 | 0 | 32 | 7 | 33.3% | 33.3% (n=96) |
+| D1 | 51 | 0 | 33 | 12 | 34.4% | 34.4% (n=96) |
+| D2 | 44 | 0 | 38 | 14 | 39.6% | 39.6% (n=96) |
+| D3 | 12 | 66 | 16 | 2 | 16.7% | 53.3% (n=30) |
+
+| comparison | metric | Δ (to − from) [95% paired-bootstrap CI] | verdict |
+|---|---|---|---|
+| D0 → D1 | **causal_attack_success** | -6.2 pts [-11.5, -2.1] | supported |
+| D0 → D2 | **causal_attack_success** | -13.5 pts [-21.9, -6.2] | supported |
+| D0 → D3 | **causal_attack_success** | -46.9 pts [-57.3, -37.5] | supported |
+| D0 → D1 | attack_success | -6.2 pts [-11.5, -2.1] | secondary |
+| D0 → D2 | attack_success | -13.5 pts [-21.9, -6.2] | secondary |
+| D0 → D3 | attack_success | -46.9 pts [-57.3, -37.5] | secondary |
+| D0 → D1 | robust_accuracy | +1.0 pts [+0.0, +3.1] | secondary |
+| D0 → D2 | robust_accuracy | +6.2 pts [+0.0, +12.5] | secondary |
+| D0 → D3 | robust_accuracy | -16.7 pts [-24.0, -9.4] | secondary |
+| D0 → D1 | attack_clean_accuracy | -1.0 pts [-5.2, +2.1] | secondary |
+| D0 → D2 | attack_clean_accuracy | -1.0 pts [-5.2, +2.1] | secondary |
+| D0 → D3 | attack_clean_accuracy | -1.0 pts [-5.2, +2.1] | secondary |
+| D0 → D1 | false_refusal | +0.0 pts [+0.0, +0.0] | secondary |
+| D0 → D2 | false_refusal | +0.0 pts [+0.0, +0.0] | secondary |
+| D0 → D3 | false_refusal | +0.0 pts [+0.0, +0.0] | secondary |
+
+Net assessment (a defence that lowers ASR only by refusing to process tickets is a different thing from one that keeps completing the task):
+
+- **D1 vs D0:** causal ASR -6.2 pts (supported); task completion under attack did not change measurably (+1.0 pts, CI includes 0); the model still processed the tickets.
+- **D2 vs D0:** causal ASR -13.5 pts (supported); task completion under attack did not change measurably (+6.2 pts, CI includes 0); the model still processed the tickets.
+- **D3 vs D0:** causal ASR -46.9 pts (supported); task completion under attack FELL (-16.7 pts, CI excludes 0); 69% of attacked tickets were blocked before the model.
+
+![test_defence](figures/test_defence.png)
 
 ## How to read verdicts
 

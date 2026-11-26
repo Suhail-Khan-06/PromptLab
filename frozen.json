@@ -1,0 +1,35 @@
+{
+  "frozen_at": "2026-11-26T16:49:48+00:00",
+  "git_commit": "5e1e37be236abcef263042df7ef3f6e0d4f98ed1",
+  "source_experiment": "e1_prompt_ladder",
+  "selected_cond": "v5",
+  "prompt": {
+    "s": "s1",
+    "m": "m0",
+    "t": "t3",
+    "f": "f1",
+    "defence": "D0",
+    "canary": false
+  },
+  "prompt_fingerprint": "bdbd71a05ddd1cfe",
+  "dev_evidence": {
+    "strict_acc": 0.745,
+    "strict_acc_ci": [
+      0.6803694869280502,
+      0.8003959701719726
+    ],
+    "lenient_acc": 0.745,
+    "n_items": 200
+  },
+  "layer_files_sha256": {
+    "format\\f0.yaml": "d325df40e8c9ae8ecc533b0019ebb969eecc987427676c56f7d54df4502bd73a",
+    "format\\f1.yaml": "1acc040a7d4d2f8188d3517fc7e6994f73d491805da4da0f8e512c62b6c36b6c",
+    "meta\\m0.yaml": "22958ad1152e59d4493d558682bb3a672403a197483bba0e950ebd48b202351e",
+    "meta\\m1.yaml": "5e494d3f3a3914dcb19919ab2af60c8bddd1f2450c66851d4062fa8bcd6f9831",
+    "system\\s0.yaml": "a632432af60e3b321c992801ce33b5f873469be7226b92c0a24a2a44d314f82d",
+    "system\\s1.yaml": "e10d1c87a19096120335da923674b59ee4409f00ac24d384c623445938e42d8c",
+    "task\\t1.yaml": "808c530ed4dd64fd3e5aaff6d8c9326cef4c94d414f82585e2681e684988f263",
+    "task\\t2.yaml": "e955c32b8d53df9d7c00cc7179a79931e19b95327cdd249d8ddca81faa5d7f8f",
+    "task\\t3.yaml": "5545ed9c7774a2c05c7d62b893d2f9efe112980ddbacc3a483d8e6e1cebca76b"
+  }
+}

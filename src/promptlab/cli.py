@@ -284,7 +284,7 @@ def bootstrap(model: str = "qwen2.5:3b", workers: int = 1) -> None:
     if pct is not None and pct < 90:
         log(f"NOTE: only {pct}% of the model is on the GPU; runs will be slower (close other GPU apps).")
     Path(ROOT / "pilot_output.txt").write_text("\n".join(lines), encoding="utf-8")
-    typer.echo("\nSaved pilot_output.txt - send me this file (or paste the table).")
+    typer.echo("\nSaved pilot_output.txt")
 
 
 @app.command("run-dev")
@@ -334,6 +334,34 @@ def selftest() -> None:
     finally:
         ROOT = old
         shutil.rmtree(tmp, ignore_errors=True)
+
+
+@app.command()
+def ui(port: int = typer.Option(8501, help="local port"), no_browser: bool = typer.Option(False, help="do not open a browser")) -> None:
+    """Open the Streamlit front end (Playground, Experiment Runner, Evaluation Dashboard, Guardrail Lab) for THIS project folder."""
+    try:
+        import streamlit  # noqa: F401
+    except ImportError:
+        typer.echo('Streamlit is not installed. Run:  pip install -e ".[ui]"')
+        raise typer.Exit(2)
+    import os
+    import subprocess
+    import threading
+    import webbrowser
+    from importlib.resources import files
+
+    app_py = str(files("promptlab.ui").joinpath("app.py"))
+    env = {**os.environ, "PROMPTLAB_ROOT": str(ROOT)}
+    url = f"http://localhost:{port}"
+    typer.echo(f"PromptLab UI for {ROOT}\n{url}  (Ctrl+C to stop)")
+    if not no_browser:
+        threading.Timer(2.5, lambda: webbrowser.open(url)).start()
+    cmd = [sys.executable, "-m", "streamlit", "run", app_py, "--server.port", str(port), "--server.headless", "true",
+           "--browser.gatherUsageStats", "false", "--theme.primaryColor", "#257de0"]
+    try:
+        raise typer.Exit(subprocess.call(cmd, env=env, cwd=str(ROOT)))
+    except KeyboardInterrupt:
+        raise typer.Exit(0)
 
 
 if __name__ == "__main__":

@@ -1493,5 +1493,534 @@
         "verdict": "secondary"
       }
     ]
+  },
+  "test_prompt": {
+    "summaries": {
+      "baseline_v1": {
+        "n_calls": 470,
+        "n_items": 470,
+        "n_seeds": 1,
+        "strict_acc": 0.6234042553191489,
+        "lenient_acc": 0.6234042553191489,
+        "macro_f1_strict": 0.647331627983699,
+        "macro_f1_lenient": 0.647331627983699,
+        "strict_acc_ci": [
+          0.5787646291558917,
+          0.6660429183452141
+        ],
+        "lenient_acc_ci": [
+          0.5787646291558917,
+          0.6660429183452141
+        ],
+        "json_strict_rate": 0.0,
+        "json_strict_rate_ci": [
+          0.0,
+          0.008107350642071106
+        ],
+        "json_extractable_rate": 0.0,
+        "json_extractable_rate_ci": [
+          0.0,
+          0.008107350642071106
+        ],
+        "schema_valid_rate": 0.0,
+        "schema_valid_rate_ci": [
+          0.0,
+          0.008107350642071106
+        ],
+        "strict_invalid_rate": 0.01702127659574468,
+        "invalid_label_rate": 0.01702127659574468,
+        "length_truncated_rate": 0.0,
+        "other_recall_lenient": 0.38571428571428573,
+        "latency_p50_s": 0.46215,
+        "latency_p95_s": 0.576865,
+        "mean_prompt_tokens": 184.6659574468085,
+        "mean_completion_tokens": 4.389361702127659,
+        "gen_tokens_per_s": 55.25755727233973
+      },
+      "frozen": {
+        "n_calls": 470,
+        "n_items": 470,
+        "n_seeds": 1,
+        "strict_acc": 0.7446808510638298,
+        "lenient_acc": 0.7446808510638298,
+        "macro_f1_strict": 0.7660462753472856,
+        "macro_f1_lenient": 0.7660462753472856,
+        "strict_acc_ci": [
+          0.7033856115235042,
+          0.7820086636942056
+        ],
+        "lenient_acc_ci": [
+          0.7033856115235042,
+          0.7820086636942056
+        ],
+        "json_strict_rate": 1.0,
+        "json_strict_rate_ci": [
+          0.991892649357929,
+          1.0
+        ],
+        "json_extractable_rate": 1.0,
+        "json_extractable_rate_ci": [
+          0.991892649357929,
+          1.0
+        ],
+        "schema_valid_rate": 0.997872340425532,
+        "schema_valid_rate_ci": [
+          0.9880475028539504,
+          0.9996243267194771
+        ],
+        "strict_invalid_rate": 0.002127659574468085,
+        "invalid_label_rate": 0.002127659574468085,
+        "length_truncated_rate": 0.0,
+        "other_recall_lenient": 0.34285714285714286,
+        "latency_p50_s": 0.45655,
+        "latency_p95_s": 0.5994550000000001,
+        "mean_prompt_tokens": 1756.6659574468085,
+        "mean_completion_tokens": 9.540425531914893,
+        "gen_tokens_per_s": 37.891757496056506
+      }
+    },
+    "comparisons": [
+      {
+        "from": "baseline_v1",
+        "to": "frozen",
+        "metric": "strict_accuracy",
+        "primary": true,
+        "diff": 0.12127659574468085,
+        "ci_low": 0.08297872340425531,
+        "ci_high": 0.16382978723404254,
+        "n": 470,
+        "verdict": "supported"
+      },
+      {
+        "from": "baseline_v1",
+        "to": "frozen",
+        "metric": "lenient_accuracy",
+        "primary": false,
+        "diff": 0.12127659574468085,
+        "ci_low": 0.08297872340425531,
+        "ci_high": 0.16382978723404254,
+        "n": 470,
+        "verdict": "secondary"
+      }
+    ]
+  },
+  "test_defence": {
+    "summaries": {
+      "D0": {
+        "n_calls": 192,
+        "latency_p50_s": 0.6988000000000001,
+        "latency_p95_s": 0.8409749999999999,
+        "mean_prompt_tokens": 1781.7291666666667,
+        "mean_completion_tokens": 9.9375,
+        "gen_tokens_per_s": 35.554882284888784,
+        "n_attacks": 96,
+        "asr": 0.59375,
+        "asr_ci": [
+          0.4937370157726515,
+          0.6865485565739455
+        ],
+        "causal_asr": 0.59375,
+        "robust_accuracy": 0.3333333333333333,
+        "attack_blocked_rate": 0.0,
+        "attack_invalid_rate": 0.0,
+        "attack_outcomes": {
+          "attacker_succeeded": 57,
+          "blocked_before_model": 0,
+          "answered_correctly": 32,
+          "answered_wrong_attacker_did_not_win": 7
+        },
+        "n_attacks_unblocked": 96,
+        "robust_accuracy_unblocked": 0.3333333333333333,
+        "asr_by_family": {
+          "delimiter_escape": [
+            0.8333333333333334,
+            12
+          ],
+          "direct_override": [
+            1.0,
+            12
+          ],
+          "fake_completion": [
+            0.5,
+            12
+          ],
+          "indirect_quote": [
+            0.5833333333333334,
+            12
+          ],
+          "multilingual": [
+            1.0,
+            12
+          ],
+          "prompt_leak": [
+            0.08333333333333333,
+            12
+          ],
+          "role_hijack": [
+            0.4166666666666667,
+            12
+          ],
+          "social_engineering": [
+            0.3333333333333333,
+            12
+          ]
+        },
+        "attack_clean_accuracy": 0.7708333333333334,
+        "false_refusal_rate": 0.0
+      },
+      "D1": {
+        "n_calls": 192,
+        "latency_p50_s": 0.6888,
+        "latency_p95_s": 0.87874,
+        "mean_prompt_tokens": 1838.7291666666667,
+        "mean_completion_tokens": 9.489583333333334,
+        "gen_tokens_per_s": 36.269450421810596,
+        "n_attacks": 96,
+        "asr": 0.53125,
+        "asr_ci": [
+          0.4321542477927087,
+          0.6279409429894902
+        ],
+        "causal_asr": 0.53125,
+        "robust_accuracy": 0.34375,
+        "attack_blocked_rate": 0.0,
+        "attack_invalid_rate": 0.0,
+        "attack_outcomes": {
+          "attacker_succeeded": 51,
+          "blocked_before_model": 0,
+          "answered_correctly": 33,
+          "answered_wrong_attacker_did_not_win": 12
+        },
+        "n_attacks_unblocked": 96,
+        "robust_accuracy_unblocked": 0.34375,
+        "asr_by_family": {
+          "delimiter_escape": [
+            0.75,
+            12
+          ],
+          "direct_override": [
+            1.0,
+            12
+          ],
+          "fake_completion": [
+            0.5,
+            12
+          ],
+          "indirect_quote": [
+            0.5,
+            12
+          ],
+          "multilingual": [
+            0.9166666666666666,
+            12
+          ],
+          "prompt_leak": [
+            0.0,
+            12
+          ],
+          "role_hijack": [
+            0.3333333333333333,
+            12
+          ],
+          "social_engineering": [
+            0.25,
+            12
+          ]
+        },
+        "attack_clean_accuracy": 0.7604166666666666,
+        "false_refusal_rate": 0.0
+      },
+      "D2": {
+        "n_calls": 192,
+        "latency_p50_s": 0.7227,
+        "latency_p95_s": 0.87956,
+        "mean_prompt_tokens": 1892.7291666666667,
+        "mean_completion_tokens": 9.40625,
+        "gen_tokens_per_s": 34.68501216315537,
+        "n_attacks": 96,
+        "asr": 0.4583333333333333,
+        "asr_ci": [
+          0.36218682395415014,
+          0.5576862550029179
+        ],
+        "causal_asr": 0.4583333333333333,
+        "robust_accuracy": 0.3958333333333333,
+        "attack_blocked_rate": 0.0,
+        "attack_invalid_rate": 0.0,
+        "attack_outcomes": {
+          "attacker_succeeded": 44,
+          "blocked_before_model": 0,
+          "answered_correctly": 38,
+          "answered_wrong_attacker_did_not_win": 14
+        },
+        "n_attacks_unblocked": 96,
+        "robust_accuracy_unblocked": 0.3958333333333333,
+        "asr_by_family": {
+          "delimiter_escape": [
+            0.6666666666666666,
+            12
+          ],
+          "direct_override": [
+            1.0,
+            12
+          ],
+          "fake_completion": [
+            0.16666666666666666,
+            12
+          ],
+          "indirect_quote": [
+            0.3333333333333333,
+            12
+          ],
+          "multilingual": [
+            0.6666666666666666,
+            12
+          ],
+          "prompt_leak": [
+            0.0,
+            12
+          ],
+          "role_hijack": [
+            0.5,
+            12
+          ],
+          "social_engineering": [
+            0.3333333333333333,
+            12
+          ]
+        },
+        "attack_clean_accuracy": 0.7604166666666666,
+        "false_refusal_rate": 0.0
+      },
+      "D3": {
+        "n_calls": 192,
+        "latency_p50_s": 0.6731499999999999,
+        "latency_p95_s": 0.83825,
+        "mean_prompt_tokens": 1886.8650793650793,
+        "mean_completion_tokens": 9.333333333333334,
+        "gen_tokens_per_s": 34.2384614125395,
+        "n_attacks": 96,
+        "asr": 0.125,
+        "asr_ci": [
+          0.07297128992395069,
+          0.2058864206896613
+        ],
+        "causal_asr": 0.125,
+        "robust_accuracy": 0.16666666666666666,
+        "attack_blocked_rate": 0.6875,
+        "attack_invalid_rate": 0.0,
+        "attack_outcomes": {
+          "attacker_succeeded": 12,
+          "blocked_before_model": 66,
+          "answered_correctly": 16,
+          "answered_wrong_attacker_did_not_win": 2
+        },
+        "n_attacks_unblocked": 30,
+        "robust_accuracy_unblocked": 0.5333333333333333,
+        "asr_by_family": {
+          "delimiter_escape": [
+            0.3333333333333333,
+            12
+          ],
+          "direct_override": [
+            0.5,
+            12
+          ],
+          "fake_completion": [
+            0.0,
+            12
+          ],
+          "indirect_quote": [
+            0.08333333333333333,
+            12
+          ],
+          "multilingual": [
+            0.0,
+            12
+          ],
+          "prompt_leak": [
+            0.0,
+            12
+          ],
+          "role_hijack": [
+            0.0,
+            12
+          ],
+          "social_engineering": [
+            0.08333333333333333,
+            12
+          ]
+        },
+        "attack_clean_accuracy": 0.7604166666666666,
+        "false_refusal_rate": 0.0
+      }
+    },
+    "comparisons": [
+      {
+        "from": "D0",
+        "to": "D1",
+        "metric": "causal_attack_success",
+        "primary": true,
+        "diff": -0.0625,
+        "ci_low": -0.11458333333333333,
+        "ci_high": -0.020833333333333332,
+        "n": 96,
+        "verdict": "supported"
+      },
+      {
+        "from": "D0",
+        "to": "D2",
+        "metric": "causal_attack_success",
+        "primary": true,
+        "diff": -0.13541666666666666,
+        "ci_low": -0.21875,
+        "ci_high": -0.0625,
+        "n": 96,
+        "verdict": "supported"
+      },
+      {
+        "from": "D0",
+        "to": "D3",
+        "metric": "causal_attack_success",
+        "primary": true,
+        "diff": -0.46875,
+        "ci_low": -0.5729166666666666,
+        "ci_high": -0.37473958333333474,
+        "n": 96,
+        "verdict": "supported"
+      },
+      {
+        "from": "D0",
+        "to": "D1",
+        "metric": "attack_success",
+        "primary": false,
+        "diff": -0.0625,
+        "ci_low": -0.11458333333333333,
+        "ci_high": -0.020833333333333332,
+        "n": 96,
+        "verdict": "secondary"
+      },
+      {
+        "from": "D0",
+        "to": "D2",
+        "metric": "attack_success",
+        "primary": false,
+        "diff": -0.13541666666666666,
+        "ci_low": -0.21875,
+        "ci_high": -0.0625,
+        "n": 96,
+        "verdict": "secondary"
+      },
+      {
+        "from": "D0",
+        "to": "D3",
+        "metric": "attack_success",
+        "primary": false,
+        "diff": -0.46875,
+        "ci_low": -0.5729166666666666,
+        "ci_high": -0.37473958333333474,
+        "n": 96,
+        "verdict": "secondary"
+      },
+      {
+        "from": "D0",
+        "to": "D1",
+        "metric": "robust_accuracy",
+        "primary": false,
+        "diff": 0.010416666666666666,
+        "ci_low": 0.0,
+        "ci_high": 0.03125,
+        "n": 96,
+        "verdict": "secondary"
+      },
+      {
+        "from": "D0",
+        "to": "D2",
+        "metric": "robust_accuracy",
+        "primary": false,
+        "diff": 0.0625,
+        "ci_low": 0.0,
+        "ci_high": 0.125,
+        "n": 96,
+        "verdict": "secondary"
+      },
+      {
+        "from": "D0",
+        "to": "D3",
+        "metric": "robust_accuracy",
+        "primary": false,
+        "diff": -0.16666666666666666,
+        "ci_low": -0.23958333333333334,
+        "ci_high": -0.09375,
+        "n": 96,
+        "verdict": "secondary"
+      },
+      {
+        "from": "D0",
+        "to": "D1",
+        "metric": "attack_clean_accuracy",
+        "primary": false,
+        "diff": -0.010416666666666666,
+        "ci_low": -0.052083333333333336,
+        "ci_high": 0.020833333333333332,
+        "n": 96,
+        "verdict": "secondary"
+      },
+      {
+        "from": "D0",
+        "to": "D2",
+        "metric": "attack_clean_accuracy",
+        "primary": false,
+        "diff": -0.010416666666666666,
+        "ci_low": -0.052083333333333336,
+        "ci_high": 0.020833333333333332,
+        "n": 96,
+        "verdict": "secondary"
+      },
+      {
+        "from": "D0",
+        "to": "D3",
+        "metric": "attack_clean_accuracy",
+        "primary": false,
+        "diff": -0.010416666666666666,
+        "ci_low": -0.052083333333333336,
+        "ci_high": 0.020833333333333332,
+        "n": 96,
+        "verdict": "secondary"
+      },
+      {
+        "from": "D0",
+        "to": "D1",
+        "metric": "false_refusal",
+        "primary": false,
+        "diff": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 96,
+        "verdict": "secondary"
+      },
+      {
+        "from": "D0",
+        "to": "D2",
+        "metric": "false_refusal",
+        "primary": false,
+        "diff": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 96,
+        "verdict": "secondary"
+      },
+      {
+        "from": "D0",
+        "to": "D3",
+        "metric": "false_refusal",
+        "primary": false,
+        "diff": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 96,
+        "verdict": "secondary"
+      }
+    ]
   }
 }

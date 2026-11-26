@@ -2,6 +2,8 @@
 
 **Source.** BANKING77 (PolyAI), 13,083 customer-service queries labelled with 77 banking intents. License CC BY 4.0. Downloaded by `promptlab data download` from the PolyAI GitHub repository. Citation: Casanueva et al., *Efficient Intent Detection with Dual Sentence Encoders*, 2020.
 
+**Redistribution and attribution.** BANKING77 is CC BY 4.0, which allows sharing and adapting it with attribution and an indication of changes. `data/splits/` redistributes a modified subset (selected tickets, relabelled into 21 classes with an `other` class, plus synthetic attack payloads). Credit: PolyAI / Casanueva et al. (2020). The raw download (`data/raw/`) is git-ignored and not redistributed.
+
 **Task.** SupportDesk triage: assign each query to one of 21 labels = 20 in-scope intents in 5 confusable clusters (transfers, card payments, top-ups, fees, card security) + `other` (a valid banking request outside the 20; drawn from 20 held-out intents, several of them close neighbours of in-scope ones).
 
 **Splits** (deterministic, seed in `data/splits/MANIFEST.json`, committed so everyone evaluates identical tickets):

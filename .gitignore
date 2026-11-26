@@ -10,3 +10,5 @@ runs/_mock*/
 runs/_scratch/
 reports/_mock*/
 .vscode/
+runs_ui/
+pilot_output.txt
