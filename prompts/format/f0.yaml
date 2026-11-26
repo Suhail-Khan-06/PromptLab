@@ -1,0 +1,4 @@
+id: f0
+description: Free-text label-only answer.
+instruction: "Reply with the intent label only, exactly as written in the list."
+example_output: "{label}"

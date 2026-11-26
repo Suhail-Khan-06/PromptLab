@@ -1,0 +1,7 @@
+id: t3
+description: t2 plus 44 few-shot examples drawn from the training pool (never from dev/test).
+style: defs
+fewshot: true
+body: |-
+  Classify the customer ticket into exactly one of these intents (label: meaning):
+  {label_list}

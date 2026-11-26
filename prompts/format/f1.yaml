@@ -1,0 +1,6 @@
+id: f1
+description: JSON contract.
+instruction: >-
+  Reply with one JSON object and nothing else, in exactly this form:
+  {"intent": "<label>"} where <label> is exactly one label from the list.
+example_output: '{"intent": "{label}"}'

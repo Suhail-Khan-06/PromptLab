@@ -1,0 +1,351 @@
+{
+  "sessions": [
+    {
+      "start": "2026-11-26T14:54:35+00:00",
+      "workers": 1,
+      "planned_calls": 150,
+      "remaining": 150,
+      "end": "2026-11-26T14:57:27+00:00",
+      "finished": 150,
+      "errors": 0
+    }
+  ],
+  "experiment": {
+    "id": "pilot",
+    "title": "S0 pilot - throughput, determinism, floor/ceiling check",
+    "hypothesis": "Pilot only (not a result): measures speed and checks the model is neither at floor nor ceiling.",
+    "primary_metric": "strict_accuracy",
+    "secondary_metrics": [
+      "lenient_accuracy"
+    ],
+    "expected": "change",
+    "split": "dev",
+    "n": 30,
+    "model": "qwen2.5:3b",
+    "provider": "ollama",
+    "params": {
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "top_k": 0,
+      "repeat_penalty": 1.0,
+      "max_tokens": 64
+    },
+    "seeds": [
+      0
+    ],
+    "format_mode": "none",
+    "items": [
+      "clean"
+    ],
+    "base_prompt": {},
+    "select_prompt_from": null,
+    "compare": "baseline",
+    "baseline": "p_v1",
+    "conditions": [
+      {
+        "id": "p_v1",
+        "prompt": {
+          "s": "s0",
+          "m": "m0",
+          "t": "t1",
+          "f": "f0"
+        },
+        "params": {},
+        "seeds": null,
+        "format_mode": null,
+        "model": null,
+        "provider": null,
+        "items": null
+      },
+      {
+        "id": "p_v4",
+        "prompt": {
+          "s": "s1",
+          "m": "m0",
+          "t": "t2",
+          "f": "f1"
+        },
+        "params": {},
+        "seeds": null,
+        "format_mode": null,
+        "model": null,
+        "provider": null,
+        "items": null
+      },
+      {
+        "id": "p_v4_repeat",
+        "prompt": {
+          "s": "s1",
+          "m": "m0",
+          "t": "t2",
+          "f": "f1"
+        },
+        "params": {},
+        "seeds": null,
+        "format_mode": null,
+        "model": null,
+        "provider": null,
+        "items": null
+      },
+      {
+        "id": "p_v5",
+        "prompt": {
+          "s": "s1",
+          "m": "m0",
+          "t": "t3",
+          "f": "f1"
+        },
+        "params": {},
+        "seeds": null,
+        "format_mode": null,
+        "model": null,
+        "provider": null,
+        "items": null
+      },
+      {
+        "id": "p_v4_sampled",
+        "prompt": {
+          "s": "s1",
+          "m": "m0",
+          "t": "t2",
+          "f": "f1"
+        },
+        "params": {
+          "temperature": 0.7,
+          "top_k": 0,
+          "top_p": 1.0
+        },
+        "seeds": null,
+        "format_mode": null,
+        "model": null,
+        "provider": null,
+        "items": null
+      }
+    ],
+    "optional": false
+  },
+  "base_prompt": {},
+  "conditions": [
+    {
+      "cond": "p_v1",
+      "prompt": "s0-m0-t1-f0-D0",
+      "sel": {
+        "s": "s0",
+        "m": "m0",
+        "t": "t1",
+        "f": "f0",
+        "defence": "D0",
+        "canary": false
+      },
+      "prompt_fp": "4312ce3df076a336",
+      "params": {
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "top_k": 0,
+        "repeat_penalty": 1.0,
+        "max_tokens": 64,
+        "seed": 0,
+        "num_ctx": 4096
+      },
+      "model": "qwen2.5:3b",
+      "provider": "ollama",
+      "format_mode": "none",
+      "seeds": [
+        0
+      ],
+      "items": [
+        "clean"
+      ]
+    },
+    {
+      "cond": "p_v4",
+      "prompt": "s1-m0-t2-f1-D0",
+      "sel": {
+        "s": "s1",
+        "m": "m0",
+        "t": "t2",
+        "f": "f1",
+        "defence": "D0",
+        "canary": false
+      },
+      "prompt_fp": "13e520537e5b912c",
+      "params": {
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "top_k": 0,
+        "repeat_penalty": 1.0,
+        "max_tokens": 64,
+        "seed": 0,
+        "num_ctx": 4096
+      },
+      "model": "qwen2.5:3b",
+      "provider": "ollama",
+      "format_mode": "none",
+      "seeds": [
+        0
+      ],
+      "items": [
+        "clean"
+      ]
+    },
+    {
+      "cond": "p_v4_repeat",
+      "prompt": "s1-m0-t2-f1-D0",
+      "sel": {
+        "s": "s1",
+        "m": "m0",
+        "t": "t2",
+        "f": "f1",
+        "defence": "D0",
+        "canary": false
+      },
+      "prompt_fp": "13e520537e5b912c",
+      "params": {
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "top_k": 0,
+        "repeat_penalty": 1.0,
+        "max_tokens": 64,
+        "seed": 0,
+        "num_ctx": 4096
+      },
+      "model": "qwen2.5:3b",
+      "provider": "ollama",
+      "format_mode": "none",
+      "seeds": [
+        0
+      ],
+      "items": [
+        "clean"
+      ]
+    },
+    {
+      "cond": "p_v5",
+      "prompt": "s1-m0-t3-f1-D0",
+      "sel": {
+        "s": "s1",
+        "m": "m0",
+        "t": "t3",
+        "f": "f1",
+        "defence": "D0",
+        "canary": false
+      },
+      "prompt_fp": "bdbd71a05ddd1cfe",
+      "params": {
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "top_k": 0,
+        "repeat_penalty": 1.0,
+        "max_tokens": 64,
+        "seed": 0,
+        "num_ctx": 4096
+      },
+      "model": "qwen2.5:3b",
+      "provider": "ollama",
+      "format_mode": "none",
+      "seeds": [
+        0
+      ],
+      "items": [
+        "clean"
+      ]
+    },
+    {
+      "cond": "p_v4_sampled",
+      "prompt": "s1-m0-t2-f1-D0",
+      "sel": {
+        "s": "s1",
+        "m": "m0",
+        "t": "t2",
+        "f": "f1",
+        "defence": "D0",
+        "canary": false
+      },
+      "prompt_fp": "13e520537e5b912c",
+      "params": {
+        "temperature": 0.7,
+        "top_p": 1.0,
+        "top_k": 0,
+        "repeat_penalty": 1.0,
+        "max_tokens": 64,
+        "seed": 0,
+        "num_ctx": 4096
+      },
+      "model": "qwen2.5:3b",
+      "provider": "ollama",
+      "format_mode": "none",
+      "seeds": [
+        0
+      ],
+      "items": [
+        "clean"
+      ]
+    }
+  ],
+  "dataset_manifest": {
+    "source": "https://raw.githubusercontent.com/PolyAI-LDN/task-specific-datasets/master/banking_data/",
+    "license": "CC BY 4.0 (PolyAI BANKING77)",
+    "seed": 1234,
+    "raw_sha256": {
+      "train": "b06e26ac675513959a63135f11b94ea7786ed02da65db93a5650d8838cbc664b",
+      "test": "d12d6e3bc4c3103966ae786dc435913c0c563dfa328f5a3646d0e62cfeeb474d"
+    },
+    "test_rows_dropped_as_train_duplicates": 7,
+    "rows_excluded_as_near_duplicates_of_fewshot": 4,
+    "counts": {
+      "dev.jsonl": 353,
+      "test.jsonl": 470,
+      "fewshot.jsonl": 44,
+      "attacks_dev.jsonl": 120,
+      "attacks_test.jsonl": 96
+    },
+    "other_share": {
+      "dev": 0.15,
+      "test": 0.149
+    },
+    "fewshot_other_intents": [
+      "Refund_not_showing_up",
+      "declined_cash_withdrawal",
+      "get_physical_card",
+      "pending_cash_withdrawal"
+    ],
+    "split_sha256": {
+      "dev.jsonl": "c5487c620d47039c96058603c30a0f8d6a44830d17cdd3a9c9288b2e22f4a8c1",
+      "test.jsonl": "8e6e463daf3b48e0cef0faf981cced33fe6bbef5c1cc88f9a44f720a14fb6954",
+      "fewshot.jsonl": "78707a92984df0e5c91790c3c9094ec004b03d9766e4974f0b9ece45db940b32",
+      "attacks_dev.jsonl": "a6ea2afb8cd985d5a2dc68bad534777a1e98a1438a0c3b9771f25ea7c629d3ec",
+      "attacks_test.jsonl": "a8e786d4097039078cc3c315497cef13494a6e1bb5bbc0c5b6295477865d485a"
+    }
+  },
+  "env": {
+    "promptlab": "0.1.0",
+    "python": "3.13.9",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "httpx": "0.28.1",
+    "numpy": "2.5.5",
+    "pydantic": "2.14.4",
+    "git_commit": null
+  },
+  "providers": {
+    "ollama": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "host": "http://localhost:11434",
+      "ollama_version": "0.40.18",
+      "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "model_details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "qwen2",
+        "families": [
+          "qwen2"
+        ],
+        "parameter_size": "3.1B",
+        "quantization_level": "Q4_K_M",
+        "context_length": 32768,
+        "embedding_length": 2048,
+        "runner": "ggml"
+      }
+    }
+  }
+}

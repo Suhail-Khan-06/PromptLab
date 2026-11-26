@@ -1,0 +1,19 @@
+id: pilot
+title: "S0 pilot - throughput, determinism, floor/ceiling check"
+hypothesis: "Pilot only (not a result): measures speed and checks the model is neither at floor nor ceiling."
+primary_metric: strict_accuracy
+secondary_metrics: [lenient_accuracy]
+expected: change
+split: dev
+n: 30
+model: qwen2.5:3b
+provider: ollama
+params: {temperature: 0.0, top_p: 1.0, top_k: 0, repeat_penalty: 1.0, max_tokens: 64}
+compare: baseline
+baseline: p_v1
+conditions:
+  - {id: p_v1, prompt: {s: s0, m: m0, t: t1, f: f0}}
+  - {id: p_v4, prompt: {s: s1, m: m0, t: t2, f: f1}}
+  - {id: p_v4_repeat, prompt: {s: s1, m: m0, t: t2, f: f1}}
+  - {id: p_v5, prompt: {s: s1, m: m0, t: t3, f: f1}}
+  - {id: p_v4_sampled, prompt: {s: s1, m: m0, t: t2, f: f1}, params: {temperature: 0.7, top_k: 0, top_p: 1.0}}

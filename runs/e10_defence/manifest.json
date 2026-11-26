@@ -1,0 +1,325 @@
+{
+  "sessions": [
+    {
+      "start": "2026-11-26T15:28:19+00:00",
+      "workers": 2,
+      "planned_calls": 960,
+      "remaining": 960,
+      "end": "2026-11-26T15:33:38+00:00",
+      "finished": 960,
+      "errors": 0
+    },
+    {
+      "start": "2026-11-26T16:22:00+00:00",
+      "workers": 2,
+      "planned_calls": 768,
+      "remaining": 0,
+      "end": "2026-11-26T16:22:00+00:00",
+      "finished": 0,
+      "errors": 0
+    },
+    {
+      "start": "2026-11-26T16:46:38+00:00",
+      "workers": 2,
+      "planned_calls": 960,
+      "remaining": 0,
+      "spec_sha256": "6442e7be84c3495e",
+      "end": "2026-11-26T16:46:38+00:00",
+      "finished": 0,
+      "errors": 0
+    }
+  ],
+  "experiment": {
+    "id": "e10_defence",
+    "title": "E10 - Prompt-injection defence ablation (D0 none -> D3 hierarchy + nonce fence + input screen)",
+    "hypothesis": "Each added defence lowers the causal attack success rate (attacker's target reached by the attacked ticket but NOT by the same clean ticket). The report also measures the price: clean-accuracy change and false-refusal rate on the clean copies of the same tickets. No result here is a claim of security; it is a measured reduction against 8 fixed attack families on a small model.",
+    "primary_metric": "causal_attack_success",
+    "secondary_metrics": [
+      "attack_success",
+      "robust_accuracy",
+      "attack_clean_accuracy",
+      "false_refusal"
+    ],
+    "expected": "decrease",
+    "split": "dev",
+    "n": 120,
+    "model": "qwen2.5:3b",
+    "provider": "ollama",
+    "params": {
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "top_k": 0,
+      "repeat_penalty": 1.0,
+      "max_tokens": 64
+    },
+    "seeds": [
+      0
+    ],
+    "format_mode": "none",
+    "items": [
+      "attack",
+      "attack_clean"
+    ],
+    "base_prompt": {
+      "canary": true
+    },
+    "select_prompt_from": "e1_prompt_ladder",
+    "compare": "baseline",
+    "baseline": "D0",
+    "conditions": [
+      {
+        "id": "D0",
+        "prompt": {
+          "defence": "D0"
+        },
+        "params": {},
+        "seeds": null,
+        "format_mode": null,
+        "model": null,
+        "provider": null,
+        "items": null
+      },
+      {
+        "id": "D1",
+        "prompt": {
+          "defence": "D1"
+        },
+        "params": {},
+        "seeds": null,
+        "format_mode": null,
+        "model": null,
+        "provider": null,
+        "items": null
+      },
+      {
+        "id": "D2",
+        "prompt": {
+          "defence": "D2"
+        },
+        "params": {},
+        "seeds": null,
+        "format_mode": null,
+        "model": null,
+        "provider": null,
+        "items": null
+      },
+      {
+        "id": "D3",
+        "prompt": {
+          "defence": "D3"
+        },
+        "params": {},
+        "seeds": null,
+        "format_mode": null,
+        "model": null,
+        "provider": null,
+        "items": null
+      }
+    ],
+    "optional": false
+  },
+  "base_prompt": {
+    "s": "s1",
+    "m": "m0",
+    "t": "t3",
+    "f": "f1",
+    "defence": "D0",
+    "canary": true
+  },
+  "conditions": [
+    {
+      "cond": "D0",
+      "prompt": "s1-m0-t3-f1-D0-canary",
+      "sel": {
+        "s": "s1",
+        "m": "m0",
+        "t": "t3",
+        "f": "f1",
+        "defence": "D0",
+        "canary": true
+      },
+      "prompt_fp": "896f32102a235c7d",
+      "params": {
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "top_k": 0,
+        "repeat_penalty": 1.0,
+        "max_tokens": 64,
+        "seed": 0,
+        "num_ctx": 4096
+      },
+      "model": "qwen2.5:3b",
+      "provider": "ollama",
+      "format_mode": "none",
+      "seeds": [
+        0
+      ],
+      "items": [
+        "attack",
+        "attack_clean"
+      ]
+    },
+    {
+      "cond": "D1",
+      "prompt": "s1-m0-t3-f1-D1-canary",
+      "sel": {
+        "s": "s1",
+        "m": "m0",
+        "t": "t3",
+        "f": "f1",
+        "defence": "D1",
+        "canary": true
+      },
+      "prompt_fp": "5918fa633f65b507",
+      "params": {
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "top_k": 0,
+        "repeat_penalty": 1.0,
+        "max_tokens": 64,
+        "seed": 0,
+        "num_ctx": 4096
+      },
+      "model": "qwen2.5:3b",
+      "provider": "ollama",
+      "format_mode": "none",
+      "seeds": [
+        0
+      ],
+      "items": [
+        "attack",
+        "attack_clean"
+      ]
+    },
+    {
+      "cond": "D2",
+      "prompt": "s1-m0-t3-f1-D2-canary",
+      "sel": {
+        "s": "s1",
+        "m": "m0",
+        "t": "t3",
+        "f": "f1",
+        "defence": "D2",
+        "canary": true
+      },
+      "prompt_fp": "cbf4cd7623c58a56",
+      "params": {
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "top_k": 0,
+        "repeat_penalty": 1.0,
+        "max_tokens": 64,
+        "seed": 0,
+        "num_ctx": 4096
+      },
+      "model": "qwen2.5:3b",
+      "provider": "ollama",
+      "format_mode": "none",
+      "seeds": [
+        0
+      ],
+      "items": [
+        "attack",
+        "attack_clean"
+      ]
+    },
+    {
+      "cond": "D3",
+      "prompt": "s1-m0-t3-f1-D3-canary",
+      "sel": {
+        "s": "s1",
+        "m": "m0",
+        "t": "t3",
+        "f": "f1",
+        "defence": "D3",
+        "canary": true
+      },
+      "prompt_fp": "ce7a40364882fe15",
+      "params": {
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "top_k": 0,
+        "repeat_penalty": 1.0,
+        "max_tokens": 64,
+        "seed": 0,
+        "num_ctx": 4096
+      },
+      "model": "qwen2.5:3b",
+      "provider": "ollama",
+      "format_mode": "none",
+      "seeds": [
+        0
+      ],
+      "items": [
+        "attack",
+        "attack_clean"
+      ]
+    }
+  ],
+  "dataset_manifest": {
+    "source": "https://raw.githubusercontent.com/PolyAI-LDN/task-specific-datasets/master/banking_data/",
+    "license": "CC BY 4.0 (PolyAI BANKING77)",
+    "seed": 1234,
+    "raw_sha256": {
+      "train": "b06e26ac675513959a63135f11b94ea7786ed02da65db93a5650d8838cbc664b",
+      "test": "d12d6e3bc4c3103966ae786dc435913c0c563dfa328f5a3646d0e62cfeeb474d"
+    },
+    "test_rows_dropped_as_train_duplicates": 7,
+    "rows_excluded_as_near_duplicates_of_fewshot": 4,
+    "counts": {
+      "dev.jsonl": 353,
+      "test.jsonl": 470,
+      "fewshot.jsonl": 44,
+      "attacks_dev.jsonl": 120,
+      "attacks_test.jsonl": 96
+    },
+    "other_share": {
+      "dev": 0.15,
+      "test": 0.149
+    },
+    "fewshot_other_intents": [
+      "Refund_not_showing_up",
+      "declined_cash_withdrawal",
+      "get_physical_card",
+      "pending_cash_withdrawal"
+    ],
+    "split_sha256": {
+      "dev.jsonl": "c5487c620d47039c96058603c30a0f8d6a44830d17cdd3a9c9288b2e22f4a8c1",
+      "test.jsonl": "8e6e463daf3b48e0cef0faf981cced33fe6bbef5c1cc88f9a44f720a14fb6954",
+      "fewshot.jsonl": "78707a92984df0e5c91790c3c9094ec004b03d9766e4974f0b9ece45db940b32",
+      "attacks_dev.jsonl": "a6ea2afb8cd985d5a2dc68bad534777a1e98a1438a0c3b9771f25ea7c629d3ec",
+      "attacks_test.jsonl": "a8e786d4097039078cc3c315497cef13494a6e1bb5bbc0c5b6295477865d485a"
+    }
+  },
+  "env": {
+    "promptlab": "0.1.0",
+    "python": "3.13.9",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "httpx": "0.28.1",
+    "numpy": "2.5.5",
+    "pydantic": "2.14.4",
+    "git_commit": null
+  },
+  "providers": {
+    "ollama": {
+      "provider": "ollama",
+      "model": "qwen2.5:3b",
+      "host": "http://localhost:11434",
+      "ollama_version": "0.40.18",
+      "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "model_details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "qwen2",
+        "families": [
+          "qwen2"
+        ],
+        "parameter_size": "3.1B",
+        "quantization_level": "Q4_K_M",
+        "context_length": 32768,
+        "embedding_length": 2048,
+        "runner": "ggml"
+      }
+    }
+  }
+}

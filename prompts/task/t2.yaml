@@ -1,0 +1,7 @@
+id: t2
+description: t1 plus a one-line definition per label.
+style: defs
+fewshot: false
+body: |-
+  Classify the customer ticket into exactly one of these intents (label: meaning):
+  {label_list}

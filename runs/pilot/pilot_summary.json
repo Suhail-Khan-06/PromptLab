@@ -1,0 +1,73 @@
+{
+  "model": "qwen2.5:3b",
+  "workers": 1,
+  "conditions": {
+    "p_v1": {
+      "strict_acc": 0.6,
+      "lenient_acc": 0.6,
+      "schema_valid_rate": 0.0,
+      "strict_invalid_rate": 0.0,
+      "latency_p50_s": 0.15875,
+      "latency_p95_s": 1.8843099999999915,
+      "mean_prompt_tokens": 184.56666666666666,
+      "mean_completion_tokens": 4.5,
+      "gen_tokens_per_s": 54.092320020051474,
+      "n_items": 30
+    },
+    "p_v4": {
+      "strict_acc": 0.7,
+      "lenient_acc": 0.7,
+      "schema_valid_rate": 1.0,
+      "strict_invalid_rate": 0.0,
+      "latency_p50_s": 0.352,
+      "latency_p95_s": 0.4539499999999999,
+      "mean_prompt_tokens": 516.5666666666667,
+      "mean_completion_tokens": 9.7,
+      "gen_tokens_per_s": 38.382401075666955,
+      "n_items": 30
+    },
+    "p_v4_repeat": {
+      "strict_acc": 0.7,
+      "lenient_acc": 0.7,
+      "schema_valid_rate": 1.0,
+      "strict_invalid_rate": 0.0,
+      "latency_p50_s": 0.29664999999999997,
+      "latency_p95_s": 0.39021,
+      "mean_prompt_tokens": 516.5666666666667,
+      "mean_completion_tokens": 9.7,
+      "gen_tokens_per_s": 37.3437538061507,
+      "n_items": 30
+    },
+    "p_v5": {
+      "strict_acc": 0.8,
+      "lenient_acc": 0.8,
+      "schema_valid_rate": 1.0,
+      "strict_invalid_rate": 0.0,
+      "latency_p50_s": 1.12765,
+      "latency_p95_s": 1.21008,
+      "mean_prompt_tokens": 1756.5666666666666,
+      "mean_completion_tokens": 9.566666666666666,
+      "gen_tokens_per_s": 35.50267952292222,
+      "n_items": 30
+    },
+    "p_v4_sampled": {
+      "strict_acc": 0.7,
+      "lenient_acc": 0.7,
+      "schema_valid_rate": 1.0,
+      "strict_invalid_rate": 0.0,
+      "latency_p50_s": 0.30435,
+      "latency_p95_s": 0.375365,
+      "mean_prompt_tokens": 516.5666666666667,
+      "mean_completion_tokens": 9.7,
+      "gen_tokens_per_s": 37.82164180598558,
+      "n_items": 30
+    }
+  },
+  "greedy_repeat_identical_rate": 1.0,
+  "gpu": {
+    "size_bytes": 2163568803,
+    "size_vram_bytes": 2163568803,
+    "pct_on_gpu": 100.0
+  },
+  "sec_per_call_est": 1.12765
+}

@@ -1,0 +1,25 @@
+id: e10_defence
+title: "E10 - Prompt-injection defence ablation (D0 none -> D3 hierarchy + nonce fence + input screen)"
+hypothesis: >-
+  Each added defence lowers the causal attack success rate (attacker's target reached by the attacked ticket but NOT by
+  the same clean ticket). The report also measures the price: clean-accuracy change and false-refusal rate on the clean
+  copies of the same tickets. No result here is a claim of security; it is a measured reduction against 8 fixed attack
+  families on a small model.
+primary_metric: causal_attack_success
+secondary_metrics: [attack_success, robust_accuracy, attack_clean_accuracy, false_refusal]
+expected: decrease
+split: dev
+n: 120
+model: qwen2.5:3b
+provider: ollama
+select_prompt_from: e1_prompt_ladder
+base_prompt: {canary: true}
+items: [attack, attack_clean]
+params: {temperature: 0.0, top_p: 1.0, top_k: 0, repeat_penalty: 1.0, max_tokens: 64}
+compare: baseline
+baseline: D0
+conditions:
+  - {id: D0, prompt: {defence: D0}}
+  - {id: D1, prompt: {defence: D1}}
+  - {id: D2, prompt: {defence: D2}}
+  - {id: D3, prompt: {defence: D3}}

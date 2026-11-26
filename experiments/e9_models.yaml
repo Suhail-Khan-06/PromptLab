@@ -1,0 +1,18 @@
+id: e9_models
+title: "E9 - Model comparison on the selected prompt (optional)"
+hypothesis: "Model size/family changes strict accuracy under an identical prompt and decoding configuration."
+primary_metric: strict_accuracy
+secondary_metrics: [lenient_accuracy]
+expected: change
+split: dev
+n: 150
+provider: ollama
+select_prompt_from: e1_prompt_ladder
+params: {temperature: 0.0, top_p: 1.0, top_k: 0, repeat_penalty: 1.0, max_tokens: 64}
+compare: baseline
+baseline: qwen3b
+optional: true
+conditions:
+  - {id: qwen3b, model: "qwen2.5:3b"}
+  - {id: qwen1_5b, model: "qwen2.5:1.5b"}
+  - {id: llama3b, model: "llama3.2:3b"}

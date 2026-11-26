@@ -1,0 +1,44 @@
+{"item_id": "train-01486", "text": "I think that my card has been stolen!", "intent": "lost_or_stolen_card", "gold": "lost_or_stolen_card"}
+{"item_id": "train-07429", "text": "Is there a reason that my transfer failed?", "intent": "failed_transfer", "gold": "failed_transfer"}
+{"item_id": "train-03184", "text": "The app declined my top up. What did I do wrong?", "intent": "top_up_reverted", "gold": "top_up_reverted"}
+{"item_id": "train-01316", "text": "Can you tell me whats going on with my card it seems to be not working?", "intent": "card_not_working", "gold": "card_not_working"}
+{"item_id": "train-04464", "text": "How do I stop fraud to my account?", "intent": "compromised_card", "gold": "compromised_card"}
+{"item_id": "train-09030", "text": "How much will I be charged for exchanging foreign currency", "intent": "exchange_charge", "gold": "exchange_charge"}
+{"item_id": "train-00800", "text": "Hello. I have a transaction in my account listed as pending. I tried to use an ATM at the city centre, but the machine declined my card, and I did not receive the money. Why is the transaction still pending if I did not receive the money.", "intent": "pending_cash_withdrawal", "gold": "other"}
+{"item_id": "train-06018", "text": "Why is my transfer pending?", "intent": "pending_transfer", "gold": "pending_transfer"}
+{"item_id": "train-07451", "text": "Hi, I'm in progress of purchasing a flat and am trying to make to make a payment.  An error is appearing, and I need assistance.", "intent": "failed_transfer", "gold": "failed_transfer"}
+{"item_id": "train-02298", "text": "Do you limit my top-offs?", "intent": "top_up_limits", "gold": "top_up_limits"}
+{"item_id": "train-02788", "text": "I have not received the completed transaction.", "intent": "transfer_not_received_by_recipient", "gold": "transfer_not_received_by_recipient"}
+{"item_id": "train-05562", "text": "I am trying to make a transfer to a different account but they keep getting declined. I have double checked all the details and the information is correct.", "intent": "declined_transfer", "gold": "declined_transfer"}
+{"item_id": "train-02296", "text": "How many top-ups can be approved?", "intent": "top_up_limits", "gold": "top_up_limits"}
+{"item_id": "train-03570", "text": "The App shows a fraudulent payment made on my account.", "intent": "card_payment_not_recognised", "gold": "card_payment_not_recognised"}
+{"item_id": "train-06465", "text": "I've got a repeated tranasaction on my card.", "intent": "transaction_charged_twice", "gold": "transaction_charged_twice"}
+{"item_id": "train-05096", "text": "There is a payment that I made that hasn't gone through yet.", "intent": "pending_card_payment", "gold": "pending_card_payment"}
+{"item_id": "train-06262", "text": "The ATM sucked my card in.", "intent": "card_swallowed", "gold": "card_swallowed"}
+{"item_id": "train-04077", "text": "can i go into my app to find my pin", "intent": "get_physical_card", "gold": "other"}
+{"item_id": "train-01253", "text": "I have not been able to use this card.", "intent": "card_not_working", "gold": "card_not_working"}
+{"item_id": "train-05840", "text": "I could not use my card in a store.", "intent": "declined_card_payment", "gold": "declined_card_payment"}
+{"item_id": "train-05035", "text": "Why do I get declined when I try to withdraw cash?", "intent": "declined_cash_withdrawal", "gold": "other"}
+{"item_id": "train-06101", "text": "How long do I wait for a transfer to take?", "intent": "pending_transfer", "gold": "pending_transfer"}
+{"item_id": "train-05843", "text": "Tell me why my card payment has been declined.", "intent": "declined_card_payment", "gold": "declined_card_payment"}
+{"item_id": "train-02046", "text": "How long does it take for a top up to be approved?", "intent": "pending_top_up", "gold": "pending_top_up"}
+{"item_id": "train-06297", "text": "How can I get my card out of the ATM?", "intent": "card_swallowed", "gold": "card_swallowed"}
+{"item_id": "train-05725", "text": "My refund is not showing.", "intent": "Refund_not_showing_up", "gold": "other"}
+{"item_id": "train-09457", "text": "What's going on? I was just recently charged for an ATM withdrawal. I've never seen this charge before and before it's always been free.", "intent": "cash_withdrawal_charge", "gold": "cash_withdrawal_charge"}
+{"item_id": "train-03647", "text": "There are a couple of payments with my card shown in the app that I really didn't make myself. Why is it happened?", "intent": "card_payment_not_recognised", "gold": "card_payment_not_recognised"}
+{"item_id": "train-02723", "text": "Why did the funds not transfer to another recipient?", "intent": "transfer_not_received_by_recipient", "gold": "transfer_not_received_by_recipient"}
+{"item_id": "train-06429", "text": "My card is showing multiple charges for the same items on my recent statement. I was wondering what actions of needed to take to fix this issue", "intent": "transaction_charged_twice", "gold": "transaction_charged_twice"}
+{"item_id": "train-05549", "text": "While doing a transfer, it says declined.", "intent": "declined_transfer", "gold": "declined_transfer"}
+{"item_id": "train-02574", "text": "I noticed that i got charged extra for using the card.", "intent": "card_payment_fee_charged", "gold": "card_payment_fee_charged"}
+{"item_id": "train-09020", "text": "What fee will be charged for exchanges?", "intent": "exchange_charge", "gold": "exchange_charge"}
+{"item_id": "train-08514", "text": "My credit card seems to have been declined for top up. Why is it not going through? Can you tell me what's going on?", "intent": "top_up_failed", "gold": "top_up_failed"}
+{"item_id": "train-07299", "text": "Does it cost anything to buy something from another country? Like is there going to be hidden transfer fees or currency conversion fees?", "intent": "transfer_fee_charged", "gold": "transfer_fee_charged"}
+{"item_id": "train-04533", "text": "i dont recognise some of these transactions, i think someone has my card details", "intent": "compromised_card", "gold": "compromised_card"}
+{"item_id": "train-05152", "text": "My purchases from this morning are showing up as payment pending. Can you tell me why?", "intent": "pending_card_payment", "gold": "pending_card_payment"}
+{"item_id": "train-07331", "text": "I make payments for my place abroad using this account and since i use it so frequently I was wondering why did the fees increase suddenly rather than decreasing? I would think customers like me should receive incentives for using your service", "intent": "transfer_fee_charged", "gold": "transfer_fee_charged"}
+{"item_id": "train-01540", "text": "How do I deactivate a stolen card?", "intent": "lost_or_stolen_card", "gold": "lost_or_stolen_card"}
+{"item_id": "train-08491", "text": "Can I tell if my top off didn't work?  It doesn't seem to have.", "intent": "top_up_failed", "gold": "top_up_failed"}
+{"item_id": "train-02527", "text": "Why was I charged an extra fee when paying with card?", "intent": "card_payment_fee_charged", "gold": "card_payment_fee_charged"}
+{"item_id": "train-09355", "text": "I was charged extra when I made a cash withdraw, why?", "intent": "cash_withdrawal_charge", "gold": "cash_withdrawal_charge"}
+{"item_id": "train-01966", "text": "I've been waiting for a top up to come through for over an hour and I need the funds now.", "intent": "pending_top_up", "gold": "pending_top_up"}
+{"item_id": "train-03158", "text": "For what reason did my top-up get cancelled?", "intent": "top_up_reverted", "gold": "top_up_reverted"}

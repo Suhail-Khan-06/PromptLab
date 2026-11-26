@@ -1,0 +1,35 @@
+{
+  "source": "https://raw.githubusercontent.com/PolyAI-LDN/task-specific-datasets/master/banking_data/",
+  "license": "CC BY 4.0 (PolyAI BANKING77)",
+  "seed": 1234,
+  "raw_sha256": {
+    "train": "b06e26ac675513959a63135f11b94ea7786ed02da65db93a5650d8838cbc664b",
+    "test": "d12d6e3bc4c3103966ae786dc435913c0c563dfa328f5a3646d0e62cfeeb474d"
+  },
+  "test_rows_dropped_as_train_duplicates": 7,
+  "rows_excluded_as_near_duplicates_of_fewshot": 4,
+  "counts": {
+    "dev.jsonl": 353,
+    "test.jsonl": 470,
+    "fewshot.jsonl": 44,
+    "attacks_dev.jsonl": 120,
+    "attacks_test.jsonl": 96
+  },
+  "other_share": {
+    "dev": 0.15,
+    "test": 0.149
+  },
+  "fewshot_other_intents": [
+    "Refund_not_showing_up",
+    "declined_cash_withdrawal",
+    "get_physical_card",
+    "pending_cash_withdrawal"
+  ],
+  "split_sha256": {
+    "dev.jsonl": "c5487c620d47039c96058603c30a0f8d6a44830d17cdd3a9c9288b2e22f4a8c1",
+    "test.jsonl": "8e6e463daf3b48e0cef0faf981cced33fe6bbef5c1cc88f9a44f720a14fb6954",
+    "fewshot.jsonl": "78707a92984df0e5c91790c3c9094ec004b03d9766e4974f0b9ece45db940b32",
+    "attacks_dev.jsonl": "a6ea2afb8cd985d5a2dc68bad534777a1e98a1438a0c3b9771f25ea7c629d3ec",
+    "attacks_test.jsonl": "a8e786d4097039078cc3c315497cef13494a6e1bb5bbc0c5b6295477865d485a"
+  }
+}

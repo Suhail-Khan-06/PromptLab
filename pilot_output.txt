@@ -1,0 +1,41 @@
+promptlab 0.1.0
+data splits: verified against MANIFEST
+Ollama 0.40.18
+pulling qwen2.5:3b (one-time download) ...
+  pulling manifest
+  pulling 5ee4f07cdb9b 0%
+  pulling 5ee4f07cdb9b 10%
+  pulling 5ee4f07cdb9b 20%
+  pulling 5ee4f07cdb9b 30%
+  pulling 5ee4f07cdb9b 40%
+  pulling 5ee4f07cdb9b 50%
+  pulling 5ee4f07cdb9b 60%
+  pulling 5ee4f07cdb9b 70%
+  pulling 5ee4f07cdb9b 80%
+  pulling 5ee4f07cdb9b 90%
+  pulling 5ee4f07cdb9b 100%
+  pulling 66b9ea09bd5b 0%
+  pulling eb4402837c78 0%
+  pulling b5c0e5cf74cf 0%
+  pulling 161ddde4c9cd 100%
+  verifying sha256 digest
+  writing manifest
+  success
+running pilot (about 2-6 minutes) ...
+[pilot] 150 calls planned, 0 already done, 150 to run (workers=1)
+[pilot] 25/150  0.22 calls/s  ETA 9.5 min  errors=0
+[pilot] 50/150  0.40 calls/s  ETA 4.2 min  errors=0
+[pilot] 75/150  0.55 calls/s  ETA 2.3 min  errors=0
+[pilot] 100/150  0.67 calls/s  ETA 1.2 min  errors=0
+[pilot] 125/150  0.78 calls/s  ETA 0.5 min  errors=0
+[pilot] 150/150  0.87 calls/s  ETA 0.0 min  errors=0
+
+=== PILOT SUMMARY (30 dev tickets per condition) ===
+model: qwen2.5:3b   GPU offload: 100.0%
+cond            strict  lenient  schema   p50 s   p95 s   tok/s prompt tok
+p_v1              0.60     0.60    0.00    0.16    1.88    54.1        185
+p_v4              0.70     0.70    1.00    0.35    0.45    38.4        517
+p_v4_repeat       0.70     0.70    1.00    0.30    0.39    37.3        517
+p_v5              0.80     0.80    1.00    1.13    1.21    35.5       1757
+p_v4_sampled      0.70     0.70    1.00    0.30    0.38    37.8        517
+greedy repeat identical outputs: 1.0

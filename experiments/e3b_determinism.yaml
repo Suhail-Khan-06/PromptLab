@@ -1,0 +1,18 @@
+id: e3b_determinism
+title: "E3b - Is greedy decoding bit-reproducible? Serial (workers=1) repeats of the frozen dev prompt"
+hypothesis: >-
+  At temperature 0 the same prompt yields identical raw output on every repeat when requests are issued one at a time
+  (run with `--workers 1`). The ~2% disagreement between the two greedy seeds in E3 (run with 2 concurrent workers, where
+  the identical prompt was sent twice at the same moment) is therefore caused by concurrent serving, not by the sampler.
+primary_metric: strict_accuracy
+secondary_metrics: [lenient_accuracy]
+expected: change
+split: dev
+n: 100
+model: qwen2.5:3b
+provider: ollama
+select_prompt_from: e1_prompt_ladder
+params: {temperature: 0.0, top_p: 1.0, top_k: 0, repeat_penalty: 1.0, max_tokens: 64}
+optional: true
+conditions:
+  - {id: greedy_serial, seeds: [0, 1, 2]}

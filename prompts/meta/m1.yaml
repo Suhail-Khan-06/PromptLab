@@ -1,0 +1,7 @@
+id: m1
+description: Meta-controller - an explicit decision procedure.
+text: >-
+  Decision procedure: (1) work out what the customer actually wants or is reporting;
+  (2) compare it with the intent definitions and choose the single closest intent;
+  (3) choose "other" only when none of the 20 specific intents fits;
+  (4) when two intents look similar, prefer the one whose definition matches the customer's stated problem, not the one that merely shares keywords.

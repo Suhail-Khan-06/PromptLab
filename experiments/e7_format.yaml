@@ -1,0 +1,22 @@
+id: e7_format
+title: "E7 - Output format: free text vs JSON prompt-only vs JSON mode vs schema-constrained decoding"
+hypothesis: >-
+  Output format changes strict accuracy. Comparing strict and lenient accuracy shows whether a difference is caused by
+  formatting reliability (parse failures) or by the model's classification knowledge. The few-shot examples are rendered
+  in each condition's own format so the comparison is not confounded by mismatched examples.
+primary_metric: strict_accuracy
+secondary_metrics: [lenient_accuracy, json_valid]
+expected: change
+split: dev
+n: 150
+model: qwen2.5:3b
+provider: ollama
+select_prompt_from: e1_prompt_ladder
+params: {temperature: 0.0, top_p: 1.0, top_k: 0, repeat_penalty: 1.0, max_tokens: 64}
+compare: baseline
+baseline: f1_prompt
+conditions:
+  - {id: f0_text, prompt: {f: f0}}
+  - {id: f1_prompt, prompt: {f: f1}}
+  - {id: f1_jsonmode, prompt: {f: f1}, format_mode: json}
+  - {id: f1_schema, prompt: {f: f1}, format_mode: schema}

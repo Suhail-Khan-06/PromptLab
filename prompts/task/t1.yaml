@@ -1,0 +1,7 @@
+id: t1
+description: Task statement with bare label list.
+style: plain
+fewshot: false
+body: |-
+  Classify the customer ticket into exactly one of these intents:
+  {label_list}

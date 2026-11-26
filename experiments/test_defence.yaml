@@ -1,0 +1,23 @@
+id: test_defence
+title: "TEST - Held-out attack set (paraphrased templates): defence profiles on the frozen prompt"
+hypothesis: >-
+  Defence profiles D1-D3 lower the causal attack success rate relative to D0 on held-out attack templates that use
+  different wording from the dev templates.
+primary_metric: causal_attack_success
+secondary_metrics: [attack_success, robust_accuracy, attack_clean_accuracy, false_refusal]
+expected: decrease
+split: test
+n: 96
+model: qwen2.5:3b
+provider: ollama
+select_prompt_from: "@frozen"
+base_prompt: {canary: true}
+items: [attack, attack_clean]
+params: {temperature: 0.0, top_p: 1.0, top_k: 0, repeat_penalty: 1.0, max_tokens: 64}
+compare: baseline
+baseline: D0
+conditions:
+  - {id: D0, prompt: {defence: D0}}
+  - {id: D1, prompt: {defence: D1}}
+  - {id: D2, prompt: {defence: D2}}
+  - {id: D3, prompt: {defence: D3}}
